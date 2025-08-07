@@ -1,0 +1,54 @@
+@model CareReportManager.Models.Patient
+
+@{
+    ViewData["Title"] = "利用者削除";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4>@ViewData["Title"]</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning" role="alert">
+                    <strong>警告!</strong> この利用者を削除してもよろしいですか？この操作は元に戻すことができず、関連するすべての介護記録も削除されます。
+                </div>
+                
+                <dl class="row">
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.FullName):</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.FullName)</dd>
+                    
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DateOfBirth):</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.DateOfBirth)</dd>
+                    
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Gender):</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Gender)</dd>
+                    
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PhoneNumber):</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.PhoneNumber)</dd>
+                    
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Address):</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Address)</dd>
+                    
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.RegistrationDate):</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.RegistrationDate)</dd>
+                </dl>
+                
+                <form asp-action="Delete" class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> 一覧に戻る
+                    </a>
+                    <div>
+                        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-info me-2">
+                            <i class="fas fa-eye"></i> View Details
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> 利用者を削除
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

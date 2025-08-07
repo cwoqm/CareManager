@@ -1,0 +1,145 @@
+@model CareReportManager.Models.Patient
+
+@{
+    ViewData["Title"] = "利用者詳細";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>@ViewData["Title"] - @Model.FullName</h2>
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+            <i class="fas fa-edit"></i> 編集
+        </a>
+        <a asp-controller="Report" asp-action="Create" asp-route-patientId="@Model.Id" class="btn btn-success">
+            <i class="fas fa-plus"></i> Add Care Report
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.FirstName):</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.FirstName)</dd>
+                    
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.LastName):</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.LastName)</dd>
+                    
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.DateOfBirth):</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.DateOfBirth)</dd>
+                    
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Gender):</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Gender)</dd>
+                    
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.RegistrationDate):</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.RegistrationDate)</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Contact Information</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.PhoneNumber):</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.PhoneNumber)</dd>
+                    
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Address):</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Address)</dd>
+                    
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.EmergencyContact):</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.EmergencyContact)</dd>
+                    
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.EmergencyContactPhone):</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.EmergencyContactPhone)</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.MedicalNotes))
+{
+    <div class="row mt-3">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Medical Notes</h5>
+                </div>
+                <div class="card-body">
+                    <p>@Html.DisplayFor(model => model.MedicalNotes)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="row mt-3">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5>Recent Care Reports</h5>
+                <a asp-controller="Report" asp-action="PatientReports" asp-route-patientId="@Model.Id" class="btn btn-primary btn-sm">
+                    <i class="fas fa-file-alt"></i> View All Reports
+                </a>
+            </div>
+            <div class="card-body">
+                @if (Model.CareReports != null && Model.CareReports.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Report Date</th>
+                                    <th>Caregiver</th>
+                                    <th>Physical Condition</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var report in Model.CareReports.Take(5))
+                                {
+                                    <tr>
+                                        <td>@report.ReportDate.ToString("MM/dd/yyyy")</td>
+                                        <td>@report.CaregiverName</td>
+                                        <td>@(string.IsNullOrEmpty(report.PhysicalCondition) ? "Not specified" : report.PhysicalCondition)</td>
+                                        <td>
+                                            <a asp-controller="Report" asp-action="Details" asp-route-id="@report.Id" class="btn btn-info btn-sm">
+                                                <i class="fas fa-eye"></i> View
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">No care reports available for this patient.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> 一覧に戻る
+    </a>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+        <i class="fas fa-edit"></i> Edit
+    </a>
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+        <i class="fas fa-trash"></i> Delete
+    </a>
+</div>

@@ -1,0 +1,174 @@
+@model CareReportManager.Models.CareReport
+
+@{
+    ViewData["Title"] = "介護記録詳細";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>@ViewData["Title"]</h2>
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+            <i class="fas fa-edit"></i> 編集
+        </a>
+        <a asp-action="PatientReports" asp-route-patientId="@Model.PatientId" class="btn btn-primary">
+            <i class="fas fa-file-alt"></i> 全記録
+        </a>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header">
+        <h5>記録情報</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-3">
+                <strong>利用者:</strong> @Model.Patient.FullName
+            </div>
+            <div class="col-md-3">
+                <strong>記録日:</strong> @Model.ReportDate.ToString("yyyy/MM/dd")
+            </div>
+            <div class="col-md-3">
+                <strong>介護者:</strong> @Model.CaregiverName
+            </div>
+            <div class="col-md-3">
+                <strong>作成日時:</strong> @Model.CreatedAt.ToString("yyyy/MM/dd HH:mm")
+            </div>
+        </div>
+        @if (Model.UpdatedAt.HasValue)
+        {
+            <div class="row mt-2">
+                <div class="col-md-3">
+                    <strong>最終更新:</strong> @Model.UpdatedAt.Value.ToString("yyyy/MM/dd HH:mm")
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-header">
+                <h6>午前の介護</h6>
+            </div>
+            <div class="card-body">
+                <p>@(string.IsNullOrEmpty(Model.MorningCare) ? "午前の介護記録はありません。" : Model.MorningCare)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-header">
+                <h6>午後の介護</h6>
+            </div>
+            <div class="card-body">
+                <p>@(string.IsNullOrEmpty(Model.AfternoonCare) ? "午後の介護記録はありません。" : Model.AfternoonCare)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-header">
+                <h6>夕方の介護</h6>
+            </div>
+            <div class="card-body">
+                <p>@(string.IsNullOrEmpty(Model.EveningCare) ? "夕方の介護記録はありません。" : Model.EveningCare)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header">
+                <h6>服薬状況</h6>
+            </div>
+            <div class="card-body">
+                <p>@(string.IsNullOrEmpty(Model.MedicationsGiven) ? "服薬記録はありません。" : Model.MedicationsGiven)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header">
+                <h6>食事状況</h6>
+            </div>
+            <div class="card-body">
+                <p>@(string.IsNullOrEmpty(Model.MealsProvided) ? "食事記録はありません。" : Model.MealsProvided)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header">
+                <h6>身体状況</h6>
+            </div>
+            <div class="card-body">
+                <p>@(string.IsNullOrEmpty(Model.PhysicalCondition) ? "身体状況の記録はありません。" : Model.PhysicalCondition)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header">
+                <h6>精神状態</h6>
+            </div>
+            <div class="card-body">
+                <p>@(string.IsNullOrEmpty(Model.MentalState) ? "精神状態の記録はありません。" : Model.MentalState)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.VitalSigns))
+{
+    <div class="card mb-3">
+        <div class="card-header">
+            <h6>バイタルサイン</h6>
+        </div>
+        <div class="card-body">
+            <p>@Model.VitalSigns</p>
+        </div>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(Model.SpecialNotes))
+{
+    <div class="card mb-3">
+        <div class="card-header">
+            <h6>特記事項</h6>
+        </div>
+        <div class="card-body">
+            <p>@Model.SpecialNotes</p>
+        </div>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(Model.Incidents))
+{
+    <div class="card mb-3 border-warning">
+        <div class="card-header bg-warning">
+            <h6><i class="fas fa-exclamation-triangle"></i> 事故・ヒヤリハット</h6>
+        </div>
+        <div class="card-body">
+            <p>@Model.Incidents</p>
+        </div>
+    </div>
+}
+
+<div class="mt-4">
+    <a asp-action="PatientReports" asp-route-patientId="@Model.PatientId" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> 記録一覧に戻る
+    </a>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+        <i class="fas fa-edit"></i> 記録を編集
+    </a>
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+        <i class="fas fa-trash"></i> 記録を削除
+    </a>
+</div>

@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "介護報告書管理システム";
+}
+
+<div class="text-center">
+    <h1 class="display-4">🏥 介護報告書管理システムへようこそ</h1>
+    <p class="lead">高齢者介護記録を効率的に管理するWebアプリケーションです。</p>
+    
+    <div class="row mt-5">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-users"></i> 利用者管理</h5>
+                    <p class="card-text">利用者の登録、編集、削除、閲覧ができます。</p>
+                    <a asp-controller="Patient" asp-action="Index" class="btn btn-primary">
+                        <i class="fas fa-arrow-right"></i> 利用者一覧
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-file-medical"></i> 介護記録</h5>
+                    <p class="card-text">日々の介護記録を作成・管理できます。</p>
+                    <a asp-controller="Report" asp-action="Create" class="btn btn-success">
+                        <i class="fas fa-plus"></i> 新規記録作成
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

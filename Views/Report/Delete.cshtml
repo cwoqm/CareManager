@@ -1,0 +1,72 @@
+@model CareReportManager.Models.CareReport
+
+@{
+    ViewData["Title"] = "介護記録削除";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4>@ViewData["Title"]</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning" role="alert">
+                    <strong>警告!</strong> この介護記録を削除してもよろしいですか？この操作は元に戻すことができません。
+                </div>
+                
+                <dl class="row">
+                    <dt class="col-sm-3">利用者:</dt>
+                    <dd class="col-sm-9">@Model.Patient.FullName</dd>
+                    
+                    <dt class="col-sm-3">記録日:</dt>
+                    <dd class="col-sm-9">@Model.ReportDate.ToString("yyyy/MM/dd")</dd>
+                    
+                    <dt class="col-sm-3">介護者:</dt>
+                    <dd class="col-sm-9">@Model.CaregiverName</dd>
+                    
+                    <dt class="col-sm-3">作成日時:</dt>
+                    <dd class="col-sm-9">@Model.CreatedAt.ToString("yyyy/MM/dd HH:mm")</dd>
+                </dl>
+                
+                @if (!string.IsNullOrEmpty(Model.PhysicalCondition))
+                {
+                    <div class="mb-3">
+                        <strong>身体状況:</strong>
+                        <p class="text-muted">@Model.PhysicalCondition</p>
+                    </div>
+                }
+                
+                @if (!string.IsNullOrEmpty(Model.MentalState))
+                {
+                    <div class="mb-3">
+                        <strong>精神状態:</strong>
+                        <p class="text-muted">@Model.MentalState</p>
+                    </div>
+                }
+                
+                @if (!string.IsNullOrEmpty(Model.Incidents))
+                {
+                    <div class="mb-3">
+                        <strong>事故・ヒヤリハット:</strong>
+                        <p class="text-danger">@Model.Incidents</p>
+                    </div>
+                }
+                
+                <form asp-action="Delete" class="d-flex justify-content-between">
+                    <a asp-action="PatientReports" asp-route-patientId="@Model.PatientId" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> 記録一覧に戻る
+                    </a>
+                    <div>
+                        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-info me-2">
+                            <i class="fas fa-eye"></i> 詳細表示
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> 記録を削除
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

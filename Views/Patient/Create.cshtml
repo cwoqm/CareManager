@@ -1,0 +1,107 @@
+@model CareReportManager.Models.Patient
+
+@{
+    ViewData["Title"] = "利用者登録";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4>@ViewData["Title"]</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="LastName" class="form-label">姓</label>
+                                <input asp-for="LastName" class="form-control" placeholder="山田" />
+                                <span asp-validation-for="LastName" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="FirstName" class="form-label">名</label>
+                                <input asp-for="FirstName" class="form-control" placeholder="太郎" />
+                                <span asp-validation-for="FirstName" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="DateOfBirth" class="form-label">生年月日</label>
+                                <input asp-for="DateOfBirth" class="form-control" type="date" />
+                                <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="Gender" class="form-label">性別</label>
+                                <select asp-for="Gender" class="form-select">
+                                    <option value="">性別を選択</option>
+                                    <option value="男性">男性</option>
+                                    <option value="女性">女性</option>
+                                    <option value="その他">その他</option>
+                                </select>
+                                <span asp-validation-for="Gender" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="Address" class="form-label">住所</label>
+                        <textarea asp-for="Address" class="form-control" rows="3" placeholder="東京都○○区○○町○○番地"></textarea>
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="PhoneNumber" class="form-label">電話番号</label>
+                                <input asp-for="PhoneNumber" class="form-control" placeholder="03-1234-5678" />
+                                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="EmergencyContact" class="form-label">緊急連絡先（氏名）</label>
+                                <input asp-for="EmergencyContact" class="form-control" placeholder="田中花子" />
+                                <span asp-validation-for="EmergencyContact" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="EmergencyContactPhone" class="form-label">緊急連絡先（電話番号）</label>
+                        <input asp-for="EmergencyContactPhone" class="form-control" placeholder="090-1234-5678" />
+                        <span asp-validation-for="EmergencyContactPhone" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="MedicalNotes" class="form-label">医療・介護に関する特記事項</label>
+                        <textarea asp-for="MedicalNotes" class="form-control" rows="4" placeholder="アレルギー、既往歴、服薬状況、注意事項等"></textarea>
+                        <span asp-validation-for="MedicalNotes" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="form-group d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> 一覧に戻る
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> 利用者を登録
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

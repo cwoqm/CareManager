@@ -1,0 +1,134 @@
+@model CareReportManager.Models.CareReport
+
+@{
+    ViewData["Title"] = "介護記録作成";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header">
+                <h4>@ViewData["Title"]</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="PatientId" class="form-label">利用者</label>
+                                <select asp-for="PatientId" class="form-select" asp-items="ViewBag.PatientId">
+                                    <option value="">利用者を選択</option>
+                                </select>
+                                <span asp-validation-for="PatientId" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="ReportDate" class="form-label">記録日</label>
+                                <input asp-for="ReportDate" class="form-control" type="date" />
+                                <span asp-validation-for="ReportDate" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="CaregiverName" class="form-label">介護者名</label>
+                        <input asp-for="CaregiverName" class="form-control" placeholder="記録者の氏名を入力" />
+                        <span asp-validation-for="CaregiverName" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group mb-3">
+                                <label asp-for="MorningCare" class="form-label">午前の介護</label>
+                                <textarea asp-for="MorningCare" class="form-control" rows="3" placeholder="朝の身体介護、食事介助等"></textarea>
+                                <span asp-validation-for="MorningCare" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group mb-3">
+                                <label asp-for="AfternoonCare" class="form-label">午後の介護</label>
+                                <textarea asp-for="AfternoonCare" class="form-control" rows="3" placeholder="昼食後の介護、リハビリ等"></textarea>
+                                <span asp-validation-for="AfternoonCare" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group mb-3">
+                                <label asp-for="EveningCare" class="form-label">夕方・夜間の介護</label>
+                                <textarea asp-for="EveningCare" class="form-control" rows="3" placeholder="夕食、入浴介助等"></textarea>
+                                <span asp-validation-for="EveningCare" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="MedicationsGiven" class="form-label">服薬状況</label>
+                                <textarea asp-for="MedicationsGiven" class="form-control" rows="3" placeholder="投薬内容、時間、注意事項等"></textarea>
+                                <span asp-validation-for="MedicationsGiven" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="MealsProvided" class="form-label">食事提供状況</label>
+                                <textarea asp-for="MealsProvided" class="form-control" rows="3" placeholder="食事内容、摂取量、嚥下状況等"></textarea>
+                                <span asp-validation-for="MealsProvided" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="PhysicalCondition" class="form-label">身体状況</label>
+                                <textarea asp-for="PhysicalCondition" class="form-control" rows="3" placeholder="体調、痛み、動作能力等"></textarea>
+                                <span asp-validation-for="PhysicalCondition" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="MentalState" class="form-label">精神状態</label>
+                                <textarea asp-for="MentalState" class="form-control" rows="3" placeholder="気分、認知機能、コミュニケーション等"></textarea>
+                                <span asp-validation-for="MentalState" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="VitalSigns" class="form-label">バイタルサイン</label>
+                        <input asp-for="VitalSigns" class="form-control" placeholder="例：血圧 120/80、脈拍 72、体温 36.5℃" />
+                        <span asp-validation-for="VitalSigns" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="SpecialNotes" class="form-label">特記事項</label>
+                        <textarea asp-for="SpecialNotes" class="form-control" rows="3" placeholder="その他重要な観察事項や連絡事項"></textarea>
+                        <span asp-validation-for="SpecialNotes" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="Incidents" class="form-label">インシデント・アクシデント</label>
+                        <textarea asp-for="Incidents" class="form-control" rows="3" placeholder="転倒、誤薬、その他の事故やヒヤリハット事例"></textarea>
+                        <span asp-validation-for="Incidents" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="form-group d-flex justify-content-between">
+                        <a asp-controller="Patient" asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> 利用者一覧に戻る
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> 記録を保存
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
